@@ -38,7 +38,7 @@ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
 if(!calm)document.querySelectorAll('main section:not(.hero) h2, .grid>*, .shot').forEach(el=>{
   new IntersectionObserver(([e],o)=>{if(e.isIntersecting){el.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'});o.disconnect()}}).observe(el)});
 const box=document.getElementById('box');
-if(box){const move=d=>{const a=[...document.querySelectorAll('.gallery img')],img=box.querySelector('img');if(!a.length)return;
+if(box&&!document.getElementById('album')){const move=d=>{const a=[...document.querySelectorAll('.gallery img')],img=box.querySelector('img');if(!a.length)return;
   const i=a.findIndex(x=>x.src===img.src),t=a[(i+d+a.length)%a.length];img.src=t.src;img.alt=t.alt};
   box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(+b.dataset.step));
   box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)})}
