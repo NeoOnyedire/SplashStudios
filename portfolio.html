@@ -8,11 +8,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="w bar"><a href="index.html"><img src="images/logo.png" alt="Splash Studios home" width="140"></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html" aria-current=page>Portfolio</a><a href="about.html">About</a><a href="services.html#faq">FAQ</a><a href="book.html">Book</a></nav></div></header>
-<main id="main"><section class="hero"><div class="w"><h1>Portfolio</h1><p>Page through the album, or jump to a chapter.</p></div></section><section><div class="w"><div class="filters chapters"><button data-ch="events">Events</button><button data-ch="outdoor">Outdoor</button><button data-ch="studio">Studio</button></div>
-<div id="album" tabindex="0" aria-label="Photo album. Use the left and right arrow keys to turn pages."></div>
-<div class="turn"><button class="btn" id="prev">Previous page</button><span id="where" aria-live="polite"></span><button class="btn" id="following">Next page</button></div></div></section><section class="band"><div class="w"><h2>Got a date in mind?</h2><p><a class="btn" href="book.html">Book your shoot</a></p></div></section><dialog id="box"><img alt=""><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><form method="dialog"><button>Close</button></form></dialog></main>
+<main id="main"><section class="hero"><div class="w"><h1>Portfolio</h1><p>Open the album and turn the pages.</p></div></section><section class="stage"><div class="w"><div class="filters chapters"><button data-ch="events">Events</button><button data-ch="outdoor">Outdoor</button><button data-ch="studio">Studio</button></div>
+<div class="shelf"><div id="album" tabindex="0" aria-label="Photo album. Use the left and right arrow keys to turn pages."></div></div>
+<p class="hint">Grab a page corner and drag it, swipe, or use your arrow keys.</p>
+<div class="turn"><button class="btn" id="prev">Previous</button><span id="where" aria-live="polite"></span><button class="btn" id="following">Next</button>
+<button class="btn alt" id="auto" aria-pressed="false">Play album</button><button class="btn alt" id="sound" aria-pressed="true">Sound on</button></div></section><section class="band"><div class="w"><h2>Got a date in mind?</h2><p><a class="btn" href="book.html">Book your shoot</a></p></div></section><dialog id="box"><img alt=""><button type="button" data-step="-1">Previous</button><button type="button" data-step="1">Next</button><form method="dialog"><button>Close</button></form></dialog></main>
 <footer><div class="w cols"><div><h3>Splash Studios</h3><p>Photography in Gauteng.</p></div>
 <div><h3>Explore</h3><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="services.html#faq">FAQ</a><a href="book.html">Book</a></div>
 <div><h3>Contact</h3><a href="https://wa.me/27679172612">WhatsApp +27 67 917 2612</a><a href="https://www.instagram.com/splashstudios.za/">Instagram</a></div></div></footer>
 <a class="float" href="https://wa.me/27679172612">WhatsApp us</a>
-<script src="js/photos.js"></script><script src="js/main.js"></script><script src="js/album.js"></script></body></html>
+<script src="js/photos.js"></script><script src="js/main.js"></script><script src="js/page-flip.js"></script><script src="js/album.js"></script></body></html>
