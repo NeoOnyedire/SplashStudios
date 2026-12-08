@@ -17,16 +17,16 @@ nav button[aria-current=true]{opacity:1;color:var(--gold);border-color:var(--gol
 .intro nav,.intro .controls{opacity:0;pointer-events:none}
 #glare{position:fixed;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(circle 15vmin at var(--x,20%) var(--y,30%),#fff,#fff6 18%,#bcd0ff22 55%,#0000),linear-gradient(#0000 calc(var(--y,30%) - 2px),#fff8 var(--y,30%),#0000 calc(var(--y,30%) + 2px));-webkit-mask:radial-gradient(ellipse 40vmax 30vmax at var(--x,20%) var(--y,30%),#000,#0000)}
 [hidden]{display:none!important}
-#loading{position:fixed;inset:0;display:grid;place-content:center;font:italic 1.6rem var(--serif);color:var(--gold)}
+#loading{text-align:center;padding:20px;position:fixed;inset:0;display:grid;place-content:center;font:italic 1.6rem var(--serif);color:var(--gold)}
 .pop{margin:auto;border:0;border-radius:6px;padding:18px;max-width:92vw;max-height:92vh;overflow:auto;background:#f3eee3;color:#262421}
 .pop::backdrop{background:#000d;backdrop-filter:blur(6px)}#box img{display:block;max-width:100%;max-height:76vh;margin-bottom:10px}
 #booking{display:grid;gap:10px;width:min(360px,80vw)}#booking h2{font:italic 500 2rem var(--serif)}label{display:grid;gap:3px;font-weight:600;font-size:.85rem}
 input,select,textarea{font:inherit;padding:8px;border:1px solid #a88d4f;border-radius:4px;background:#fff;color:#222;color-scheme:light}
 .pop .solid{background:#262421;color:#fff;border-radius:30px;padding:10px}
 </style></head><body>
-<canvas id="scene" aria-label="3D photo album. A text version is linked at the bottom."></canvas><div id="glare"></div><p id="loading">Developing your album</p>
+<canvas id="scene" aria-label="3D photo album."></canvas><div id="glare"></div><p id="loading">Developing your album</p>
 <nav aria-label="Album sections"><button data-sec-go="welcome">Contents</button><button data-sec-go="services">Services</button><button data-sec-go="events">Events</button><button data-sec-go="outdoor">Outdoor</button><button data-sec-go="studio">Studio</button><button data-sec-go="about">About</button><button data-sec-go="faq">FAQ</button><button data-sec-go="book">Book</button></nav>
-<div class="controls"><button id="prev" aria-label="Previous page">&#8592;</button><span id="where" aria-live="polite"></span><button id="next" aria-label="Next page">&#8594;</button><button id="sound" aria-pressed="true">Sound on</button><button id="replay">Replay intro</button><a href="classic.html">Text version</a></div>
+<div class="controls"><button id="prev" aria-label="Previous page">&#8592;</button><span id="where" aria-live="polite"></span><button id="next" aria-label="Next page">&#8594;</button><button id="sound" aria-pressed="true">Sound on</button><button id="replay">Replay intro</button></div>
 <dialog id="box" class="pop"><img alt=""><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="card" class="pop"><form id="booking"><h2>Booking card</h2>
 <label>Your name<input name="name" required></label>
@@ -34,5 +34,5 @@ input,select,textarea{font:inherit;padding:8px;border:1px solid #a88d4f;border-r
 <label>Preferred date<input type="date" name="date" required></label><label>Location or area<input name="place" required></label>
 <label>Anything else?<textarea name="notes" rows="2"></textarea></label>
 <button class="solid">Continue to WhatsApp</button><button type="button" id="cancel">Cancel</button></form></dialog>
-<noscript><a href="classic.html">Open the album</a></noscript>
+<noscript><p style="position:fixed;inset:40% 0 auto;text-align:center">Please turn on JavaScript, or WhatsApp +27 67 917 2612.</p></noscript>
 <script src="js/assets.js"></script><script src="js/app.js"></script></body></html>
