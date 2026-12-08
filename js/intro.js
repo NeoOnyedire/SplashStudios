@@ -1,37 +1,34 @@
 (()=>{
 const d=document.getElementById('carpet'),cv=d.querySelector('canvas'),c=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,raf,flashes=[],next=0,boost=0,seen=false;
+let W,H,raf,timers=[],flashes=[],next=0,began=0,seen=false;
 try{seen=sessionStorage.getItem('carpet')}catch(e){}
-const rnd=n=>{const x=Math.sin(n*99.7)*43758.5;return x-Math.floor(x)};
 function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0)}
-const horizon=()=>H*.46;
-// z runs from 0 (far end) to 1 (at your feet)
-const pt=(side,z)=>({x:W/2+side*(W*.05+z*z*W*.52),y:horizon()+z*z*(H-horizon()),s:.2+z*z*1.3});
-function people(){const out=[];for(let i=0;i<14;i++){const side=i%2?1:-1,z=.2+(i>>1)*.1,p=pt(side,z);out.push({x:p.x+side*55*p.s,y:p.y-95*p.s-rnd(i)*20,s:p.s})}return out}
+function glow(x,y,r,stops){const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(s=>g.addColorStop(...s));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
 function draw(t){
-  c.fillStyle='#0b0c10';c.fillRect(0,0,W,H);
-  const crowd=people();
-  crowd.forEach(p=>{c.fillStyle='#1d212b';c.beginPath();c.arc(p.x,p.y,17*p.s,0,7);c.fill();c.fillRect(p.x-24*p.s,p.y+16*p.s,48*p.s,85*p.s);
-    c.fillStyle='#454c5e';c.fillRect(p.x-14*p.s,p.y-4*p.s,28*p.s,17*p.s)});
-  const g=c.createLinearGradient(0,horizon(),0,H);g.addColorStop(0,'#3d0710');g.addColorStop(1,'#a3162c');
-  c.fillStyle=g;c.beginPath();[[-1,0],[1,0],[1,1],[-1,1]].forEach(([s,z])=>{const p=pt(s*.82,z);c.lineTo(p.x,p.y)});c.fill();
-  for(const side of [-1,1]){let last=null;for(let z=.2;z<=1.01;z+=.2){const p=pt(side,z),top=p.y-70*p.s;
-      c.strokeStyle='#e6c673';c.lineWidth=5*p.s;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,top);c.stroke();
-      c.fillStyle='#e6c673';c.beginPath();c.arc(p.x,top,6*p.s,0,7);c.fill();
-      if(last){c.strokeStyle='#7a1022';c.lineWidth=7*p.s;c.beginPath();c.moveTo(last.x,last.y);c.quadraticCurveTo((last.x+p.x)/2,(last.y+top)/2+28*p.s,p.x,top);c.stroke()}
-      last={x:p.x,y:top}}}
-  // camera flashes: small, and never more than about 2 per second
-  if(!calm&&t>next){const p=crowd[Math.floor(Math.random()*crowd.length)];flashes.push({x:p.x,y:p.y,t,r:Math.min(W,H)*.11});next=t+450+Math.random()*450}
-  flashes=flashes.filter(f=>t-f.t<380);
-  flashes.forEach(f=>{const a=1-(t-f.t)/380,rg=c.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
-    rg.addColorStop(0,`rgba(255,255,255,${a*.95})`);rg.addColorStop(.2,`rgba(255,248,225,${a*.45})`);rg.addColorStop(1,'rgba(255,255,255,0)');
-    c.fillStyle=rg;c.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2)});
+  began=began||t;
+  c.globalCompositeOperation='source-over';c.fillStyle='#050506';c.fillRect(0,0,W,H);
+  c.globalCompositeOperation='lighter';
+  // distant, out-of-focus lights
+  for(let i=0;i<26;i++){const x=(i*197.3)%W,y=H*.2+(i*131.7)%(H*.65),r=14+(i*7)%34;
+    glow(x,y,r,[[0,'rgba(255,205,140,.10)'],[.75,'rgba(255,205,140,.07)'],[1,'rgba(255,205,140,0)']])}
+  // camera flashes: kept apart so there are never three in a second
+  if(!calm&&t>next){const left=Math.random()<.5;
+    flashes.push({t,x:W*(left?.05+Math.random()*.25:.7+Math.random()*.25),y:H*(.15+Math.random()*.7),r:Math.min(W,H)*(.14+Math.random()*.08)});
+    next=t+520+Math.random()*260}
+  flashes=flashes.filter(f=>t-f.t<600);
+  flashes.forEach(f=>{const a=Math.exp(-(t-f.t)/130);
+    glow(f.x,f.y,f.r*1.8,[[0,`rgba(190,210,255,${a*.35})`],[1,'rgba(190,210,255,0)']]);
+    glow(f.x,f.y,f.r*.45,[[0,`rgba(255,255,255,${a})`],[.25,`rgba(255,250,240,${a*.7})`],[1,'rgba(255,255,255,0)']]);
+    c.save();c.translate(f.x,f.y);
+    [[0,2.6],[Math.PI/2,1.1],[.8,.7],[-.8,.7]].forEach(([ang,len])=>{c.save();c.rotate(ang);c.scale(1,.018);glow(0,0,f.r*len,[[0,`rgba(255,255,255,${a*.9})`],[1,'rgba(255,255,255,0)']]);c.restore()});
+    c.restore()});
   if(!calm)raf=requestAnimationFrame(draw);
 }
-function open(){size();d.className='';d.showModal();document.getElementById('enter').focus();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
-function done(){cancelAnimationFrame(raf);if(d.open)d.close();try{sessionStorage.setItem('carpet','1')}catch(e){}}
-document.getElementById('enter').onclick=()=>{if(calm)return done();d.className='leaving';setTimeout(done,900)};
+function clear(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[]}
+function done(){clear();if(d.open)d.close();try{sessionStorage.setItem('carpet','1')}catch(e){}}
+function open(){clear();size();flashes=[];next=0;began=0;d.className='';d.showModal();raf=requestAnimationFrame(draw);
+  timers=[setTimeout(()=>d.className='leaving',calm?900:3200),setTimeout(done,calm?1500:3900)]}
 document.getElementById('skipin').onclick=done;
 d.addEventListener('cancel',e=>{e.preventDefault();done()});
 addEventListener('resize',()=>{if(d.open){size();if(calm)draw(0)}});

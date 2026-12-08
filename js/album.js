@@ -6,8 +6,8 @@ add('cover','<img src="images/logo.png" alt="Splash Studios"><h2>The Album</h2><
 Object.keys(names).forEach((t,c)=>{
   start[t]=pages.length;
   add('title',`<p>Chapter ${c+1}</p><h2>${names[t]}</h2>`);
-  PHOTOS.filter(p=>p.type===t).forEach(p=>{
-    const el=add('photo','<figure><img><button type="button">Enlarge</button></figure>'),img=el.querySelector('img');
+  PHOTOS.filter(p=>p.type===t).forEach((p,n)=>{
+    const el=add('photo v'+n%3,`<figure><img><button type="button">Enlarge</button></figure><p class="caption">${names[t]}, no. ${n+1}</p>`),img=el.querySelector('img');
     img.src='images/'+p.file;img.alt=p.alt;
     el.querySelector('button').onclick=()=>{stop();const big=box.querySelector('img');big.src=img.getAttribute('src');big.alt=img.alt;box.showModal()};
   });
