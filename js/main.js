@@ -42,3 +42,15 @@ if(box&&!document.getElementById('album')){const move=d=>{const a=[...document.q
   const i=a.findIndex(x=>x.src===img.src),t=a[(i+d+a.length)%a.length];img.src=t.src;img.alt=t.alt};
   box.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>move(+b.dataset.step));
   box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)})}
+
+if(!calm&&matchMedia('(hover: hover)').matches){
+  document.querySelectorAll('.grid>article').forEach(el=>{
+    el.onpointermove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`};
+    el.onpointerleave=()=>el.style.transform=''});
+  const h=document.querySelector('.hero');
+  if(h)h.onpointermove=e=>{const r=h.getBoundingClientRect();h.style.setProperty('--mx',e.clientX-r.left+'px');h.style.setProperty('--my',e.clientY-r.top+'px')};
+}
+
+const reel=document.querySelector('.reel div');
+if(reel&&PHOTOS.length)reel.replaceChildren(...[...PHOTOS,...PHOTOS].map(p=>{const i=new Image();i.src='images/'+p.file;i.alt='';return i}));
