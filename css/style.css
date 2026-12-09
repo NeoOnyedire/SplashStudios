@@ -29,7 +29,7 @@ ol{padding-left:1.2em}
 .item{display:grid;gap:.35em;justify-items:start;border-bottom:1px solid #a88d4f66;padding-bottom:.7em}
 .cover,.cover.--left,.cover.--right{color:var(--gold);background:linear-gradient(100deg,#0007,#ffffff14 6%,#0003 9%,transparent 14%,#0000 70%,#0005),url(../images/linen.jpg);box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 0 50px #0009}
 .cover .kicker{color:var(--gold)}.page.cover button{border-color:var(--gold)!important}
-.plate{width:56%;background:#fff;padding:10px;box-shadow:0 0 0 1px var(--gold),0 2px 5px #0008}
+.plate{width:62%;background:none;padding:0;box-shadow:none}
 figure{position:absolute;inset:7em 9% 5em;background:#fff;padding:8px;box-shadow:0 1px 2px #0005,0 8px 18px #0002}
 .photo figure{inset:9% 9% 17%}.photo.v1 figure{inset:5% 5% 14%;padding:0}.photo.v2 figure{inset:12% 13% 20%;transform:rotate(-1.6deg)}
 .photo.v2 figure::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:#d8cba8b3;transform:rotate(2deg)}
