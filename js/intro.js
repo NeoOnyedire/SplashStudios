@@ -2,7 +2,6 @@
 const d=document.getElementById('carpet'),cv=d.querySelector('canvas'),c=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W,H,raf,timers=[],flashes=[],next=0,began=0,seen=false;
-try{seen=sessionStorage.getItem('carpet')}catch(e){}
 function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;c.setTransform(r,0,0,r,0,0)}
 function glow(x,y,r,stops){const g=c.createRadialGradient(x,y,0,x,y,r);stops.forEach(s=>g.addColorStop(...s));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
 function draw(t){
@@ -26,12 +25,11 @@ function draw(t){
   if(!calm)raf=requestAnimationFrame(draw);
 }
 function clear(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[]}
-function done(){clear();if(d.open)d.close();try{sessionStorage.setItem('carpet','1')}catch(e){}}
+function done(){clear();if(d.open)d.close();}
 function open(){clear();size();flashes=[];next=0;began=0;d.className='';d.showModal();raf=requestAnimationFrame(draw);
   timers=[setTimeout(()=>d.className='leaving',calm?900:3200),setTimeout(done,calm?1500:3900)]}
 document.getElementById('skipin').onclick=done;
 d.addEventListener('cancel',e=>{e.preventDefault();done()});
 addEventListener('resize',()=>{if(d.open){size();if(calm)draw(0)}});
-addEventListener('DOMContentLoaded',()=>{const r=document.getElementById('replay');r&&(r.onclick=open)});
-if(!seen)open();
+open();
 })();
