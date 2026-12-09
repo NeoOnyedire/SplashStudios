@@ -48,7 +48,7 @@ addEventListener('keydown',e=>{if(document.querySelector('dialog[open]'))return;
 document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{form.elements.type.value=b.dataset.book;form.elements.date.min=new Date().toLocaleDateString('en-CA');card.showModal()});
 $('cancel').onclick=()=>card.close();
 form.onsubmit=e=>{e.preventDefault();const d=new FormData(form);
-  location.href='https://wa.me/27679172612?text='+encodeURIComponent(`Hi Splash Studios, I'd like to book a shoot.\nName: ${d.get('name')}\nType: ${d.get('type')}\nDate: ${d.get('date')}\nLocation: ${d.get('place')}\nNotes: ${d.get('notes')}`)};
+  location.href='https://wa.me/27679172612?text='+encodeURIComponent(`Hi Simz Shot It, I'd like to book a shoot.\nName: ${d.get('name')}\nType: ${d.get('type')}\nDate: ${d.get('date')}\nLocation: ${d.get('place')}\nNotes: ${d.get('notes')}`)};
 const h=location.hash.slice(1);if(h in start)book.turnToPage(start[h]);
 update();
 })();
