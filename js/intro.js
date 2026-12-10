@@ -27,7 +27,7 @@ function draw(t){
 function clear(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[]}
 function done(){clear();if(d.open)d.close();}
 function open(){clear();size();flashes=[];next=0;began=0;d.className='';d.showModal();raf=requestAnimationFrame(draw);
-  timers=[setTimeout(()=>d.className='leaving',calm?900:2800),setTimeout(done,calm?1500:4100)]}
+  timers=[setTimeout(()=>d.className='leaving',calm?900:2400),setTimeout(done,calm?1500:3700)]}
 document.getElementById('skipin').onclick=done;
 d.addEventListener('cancel',e=>{e.preventDefault();done()});
 addEventListener('resize',()=>{if(d.open){size();if(calm)draw(0)}});
