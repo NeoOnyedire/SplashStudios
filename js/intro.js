@@ -14,7 +14,7 @@ function draw(t){
   // camera flashes: kept apart so there are never three in a second
   if(!calm&&t>next){const left=Math.random()<.5;
     flashes.push({t,x:W*(left?.05+Math.random()*.25:.7+Math.random()*.25),y:H*(.15+Math.random()*.7),r:Math.min(W,H)*(.14+Math.random()*.08)});
-    next=t+520+Math.random()*260}
+    next=t+760+Math.random()*420}
   flashes=flashes.filter(f=>t-f.t<600);
   flashes.forEach(f=>{const a=Math.exp(-(t-f.t)/130);
     glow(f.x,f.y,f.r*1.8,[[0,`rgba(190,210,255,${a*.35})`],[1,'rgba(190,210,255,0)']]);
@@ -27,7 +27,7 @@ function draw(t){
 function clear(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[]}
 function done(){clear();if(d.open)d.close();}
 function open(){clear();size();flashes=[];next=0;began=0;d.className='';d.showModal();raf=requestAnimationFrame(draw);
-  timers=[setTimeout(()=>d.className='leaving',calm?900:3200),setTimeout(done,calm?1500:3900)]}
+  timers=[setTimeout(()=>d.className='leaving',calm?900:2800),setTimeout(done,calm?1500:4100)]}
 document.getElementById('skipin').onclick=done;
 d.addEventListener('cancel',e=>{e.preventDefault();done()});
 addEventListener('resize',()=>{if(d.open){size();if(calm)draw(0)}});
